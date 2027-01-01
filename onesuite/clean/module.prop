@@ -1,0 +1,6 @@
+id=oneclean
+name=OneClean 全能清理
+version=v5.3.1
+versionCode=55
+author=自用（融合 AutoPurge Pro / ClearBox / CZero）
+description=OneClean 5.3（并入 OneSuite）：单轨 CZero 面板（ks_clean）+ 大文件隔离区 manifest 逐文件恢复 + 白名单单轨 + 旧 AutoPurge 自动链路默认关闭

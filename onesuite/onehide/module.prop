@@ -1,0 +1,7 @@
+id=onehide_susfs
+name=OneHide · 全能隐藏单模块
+version=v5.4
+versionCode=55
+author=OneHide
+description=SUSFS + Keymint + SOTER + keybox 自动更新 | 单模块全隐藏
+minSdkVersion=29

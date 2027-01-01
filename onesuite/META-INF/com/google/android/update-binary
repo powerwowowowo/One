@@ -1,0 +1,84 @@
+#!/sbin/sh
+#
+# update-binary - 模块安装入口
+#
+# 这个文件只在「谁真的读它」时才有意义：
+#   Magisk  → 必读。靠它 source util_functions.sh，再调 install_module 走完整安装流程。
+#   KernelSU 系（KernelSU / Next / SukiSU）→ 不读。ksud 用内置安装器，解包命令是
+#             `unzip -o "$ZIPFILE" -x 'META-INF/*' -d $MODPATH`，会主动把 META-INF 排除掉，
+#             然后自己 source customize.sh。
+#   APatch  → 不读。apd 同样用内置的 installer.sh / installer_bind.sh，source customize.sh。
+#
+# 所以同一个 zip 五家通吃：META-INF 对 KernelSU 系和 APatch 只是无害的负载。
+#
+# 官方模板（Magisk v20.4+）只有一条路：没有 /data/adb/magisk/util_functions.sh 就
+# require_new_magisk 直接退出。APatch 上没这个路径，万一哪家真调到这里就会装不上。
+# 下面补了一条自解包兜底，逻辑对齐 ksud 的内置安装器。
+
+umask 022
+
+# 在加载 util_functions 之前先用这个，保证兜底分支也有输出函数
+ui_print() { echo "$1"; }
+
+OUTFD=$2
+ZIPFILE=$3
+
+mount /data 2>/dev/null
+
+if [ -f /data/adb/magisk/util_functions.sh ]; then
+    # ================= Magisk 正路 =================
+    . /data/adb/magisk/util_functions.sh
+    if [ "$MAGISK_VER_CODE" -lt 20400 ]; then
+        ui_print "*******************************"
+        ui_print " Please install Magisk v20.4+! "
+        ui_print "*******************************"
+        exit 1
+    fi
+    install_module
+    exit 0
+fi
+
+# ================= 兜底：自解包安装 =================
+# KernelSU / APatch 正常情况下走不到这里（它们有自己的内置安装器）。
+# 这段是保险，不是主路径。
+ui_print "- 未找到 Magisk，改走自解包安装"
+
+TMPDIR=${TMPDIR:-/dev/tmp}
+rm -rf "$TMPDIR" 2>/dev/null
+mkdir -p "$TMPDIR" || { ui_print "! 无法创建临时目录: $TMPDIR"; exit 1; }
+
+unzip -o "$ZIPFILE" -x 'META-INF/*' -d "$TMPDIR" >&2 || { ui_print "! 解包失败"; exit 1; }
+
+[ -f "$TMPDIR/module.prop" ] || { ui_print "! 本 zip 不是模块包（缺 module.prop）"; exit 1; }
+
+MODID=$(sed -n 's/^id=//p' "$TMPDIR/module.prop" 2>/dev/null | head -n 1 | tr -d ' \r')
+[ -z "$MODID" ] && { ui_print "! module.prop 缺少 id"; exit 1; }
+
+MODPATH=/data/adb/modules_update/$MODID
+rm -rf "$MODPATH" 2>/dev/null
+mkdir -p "$MODPATH" || { ui_print "! 无法创建 $MODPATH"; exit 1; }
+
+# 连隐藏文件一起拷
+cp -af "$TMPDIR"/. "$MODPATH"/ 2>/dev/null
+
+# 权限对齐 Magisk 的 set_default_perm（目录 0755 / 文件 0644）。
+# 模块脚本一律由管理器用 `sh 脚本` 或 `. 脚本` 调起，不需要 x 位。
+find "$MODPATH" -type d -exec chmod 0755 {} \; 2>/dev/null
+find "$MODPATH" -type f -exec chmod 0644 {} \; 2>/dev/null
+
+# customize.sh 被「source」而不是执行，$0 此时是 update-binary，
+# 所以模块根目录必须显式传下去，否则脚本里 ${0%/*} 推不出 MODDIR。
+MODDIR=$MODPATH
+export MODDIR
+
+if [ -f "$MODPATH/customize.sh" ]; then
+    cd "$MODPATH" || exit 1
+    . "$MODPATH/customize.sh"
+fi
+
+# 装到 modules_update，重启后由管理器转正
+touch "/data/adb/modules/$MODID/update" 2>/dev/null
+rm -rf "/data/adb/modules/$MODID/remove" 2>/dev/null
+
+ui_print "- 安装完成，重启后生效"
+exit 0

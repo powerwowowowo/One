@@ -1,0 +1,57 @@
+# With `[filter].enabled = true`, caller UID and resolved packages select OMK.
+# Targets: package (all users), package@user_id, or uid:full_android_uid.
+# Matching one shared-UID package selects the entire UID.
+# Filter deny settings still apply to every package resolved for the UID.
+
+version = 1
+
+scoop = [
+  "com.maple.detect",
+  "com.google.android.gsf",
+  "com.google.android.gms",
+  "com.android.vending",
+  "io.github.vvb2060.keyattestation",
+  "com.eltavine.duckdetector",
+  "com.chunqiunativecheck",
+  "com.oplus.engineermode",
+  "com.sukisu.nova",
+  "com.chinamworld.main",
+  "org.frknkrc44.hma_oss",
+  "com.net.x2.lx",
+  "com.netmaster.cybercube",
+  "me.yuki.fina",
+  "com.tencent.tmgp.sgame",
+  "com.tencent.tmgp.cf",
+  "io.github.tophtab.lspstore",
+  "com.tencent.mm",
+  "com.greenpoint.android.mc10086.activity",
+  "com.tencent.mobileqq",
+  "com.luckyzyx.luckytool",
+]
+
+[main]
+enabled = true
+log_level = "info"
+attestation_generation_delay_ms = 0
+operation_start_delay_ms = 0
+
+[filter]
+enabled = true
+deny_packages = []
+block_android_package = true
+allow_unknown_package = true
+
+[filter.system_app_contexts]
+"com.oplus.engineermode" = "u:r:engineermode_app:s0"
+
+[intercept]
+get_security_level = true
+get_key_entry = true
+update_subcomponent = true
+list_entries = true
+delete_key = true
+grant = true
+ungrant = true
+get_number_of_entries = true
+list_entries_batched = true
+get_supplementary_attestation_info = true

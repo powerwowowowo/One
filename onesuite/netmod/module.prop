@@ -1,0 +1,7 @@
+id=netmod
+name=NetMod · 网络优化与去广告
+version=v1.8
+versionCode=18
+author=OneTomb
+description=低延迟网络加速 + AdGuardHome 精准去广告（约40万规则+国内核心业务防误拦白名单、UDP无状态主上游+加密兜底、IPv4/IPv6劫持(网络切换自愈)、故障自动直连、VPN/游戏加速器隧道自动放行）
+minSdkVersion=29

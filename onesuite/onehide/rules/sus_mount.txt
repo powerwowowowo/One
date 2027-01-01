@@ -1,0 +1,6 @@
+# OneHide 隐藏挂载点（v5.3：Android 17 上 dex2oat 实际路径在 /apex/com.android.art/bin/，旧的 /system/apex/... 已不存在）
+/data/adb/modules
+/debug_ramdisk
+/apex/com.android.art/bin/dex2oat
+/apex/com.android.art/bin/dex2oat32
+/apex/com.android.art/bin/dex2oat64

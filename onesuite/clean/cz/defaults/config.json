@@ -1,0 +1,9 @@
+{
+  "general": { "auto_clean": false, "log": true, "verbose_log": false, "notification": false, "temporal_barrier_days": 2, "recycle_enabled": true, "recycle_keep_days": 2 },
+  "app_clean": { "wechat": {"enabled": true}, "qq": {"enabled": true}, "douyin": {"enabled": true}, "other": {"enabled": true} },
+  "suppress": { "enabled": false },
+  "freezer": { "auto_enable": false, "disable_vendor_guard": false },
+  "gc": { "enabled": false },
+  "trim": { "enabled": false },
+  "empty_folder": { "enabled": false }
+}

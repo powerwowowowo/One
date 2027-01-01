@@ -1,0 +1,344 @@
+http:
+  doh:
+    routes:
+      - GET /dns-query
+      - POST /dns-query
+      - GET /dns-query/{ClientID}
+      - POST /dns-query/{ClientID}
+    insecure_enabled: false
+  pprof:
+    port: 6060
+    enabled: false
+  address: 127.0.0.1:3000
+  session_ttl: 30d
+users:
+  - name: admin
+    password: $2a$10$huT7KXkNImcpAytI7/Ufxu5IKiN1GlrvZugQZWjJkaKa3H7lofrXC
+auth_attempts: 5
+block_auth_min: 15
+http_proxy: ""
+language: ""
+theme: auto
+dns:
+  edns_client_subnet:
+    custom_ip: ""
+    enabled: false
+    use_custom: false
+  pending_requests:
+    enabled: true
+  ipset_file: ""
+  upstream_dns_file: ""
+  upstream_mode: parallel
+  bind_hosts:
+    - 127.0.0.1
+    - "::1"
+  ratelimit_whitelist: []
+  dns64_prefixes: []
+  private_networks: []
+  trusted_proxies:
+    - 127.0.0.0/8
+    - ::1/128
+  allowed_clients: []
+  blocked_hosts:
+    - version.bind
+    - id.server
+    - hostname.bind
+  bogus_nxdomain: []
+  bootstrap_dns:
+    - 223.6.6.6
+    - 119.28.28.28
+  disallowed_clients: []
+  fallback_dns:
+    - tls://dns.alidns.com
+    - https://dns.alidns.com/dns-query
+  ipset: []
+  local_ptr_upstreams: []
+  upstream_dns:
+    - 223.5.5.5
+    - 119.29.29.29
+    - 223.6.6.6
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+  cache_optimistic_answer_ttl: 30s
+  cache_optimistic_max_age: 12h
+  fastest_timeout: 1s
+  upstream_timeout: 2s
+  max_goroutines: 300
+  ratelimit_subnet_len_ipv4: 24
+  ratelimit_subnet_len_ipv6: 56
+  cache_ttl_max: 0
+  cache_ttl_min: 30
+  cache_size: 33554432
+  ratelimit: 0
+  port: 5353
+  aaaa_disabled: false
+  anonymize_client_ip: false
+  bootstrap_prefer_ipv6: false
+  cache_enabled: true
+  cache_optimistic: true
+  enable_dnssec: false
+  handle_ddr: true
+  hostsfile_enabled: true
+  refuse_any: true
+  serve_http3: false
+  serve_plain_dns: true
+  use_dns64: false
+  use_http3_upstreams: false
+  use_private_ptr_resolvers: false
+tls:
+  certificate_chain: ""
+  certificate_path: ""
+  dnscrypt_config_file: ""
+  server_name: ""
+  private_key: ""
+  private_key_path: ""
+  port_dnscrypt: 0
+  port_dns_over_quic: 853
+  port_dns_over_tls: 853
+  port_https: 443
+  enabled: false
+  force_https: false
+  strict_sni_check: false
+querylog:
+  dir_path: ""
+  ignored: []
+  interval: 90d
+  size_memory: 2000
+  enabled: true
+  file_enabled: false
+  ignored_enabled: false
+statistics:
+  dir_path: ""
+  ignored: []
+  interval: 1d
+  enabled: true
+  ignored_enabled: false
+filters:
+  - enabled: true
+    url: https://gcore.jsdelivr.net/gh/hagezi/dns-blocklists@main/adblock/ultimate.txt
+    name: HaGeZi Multi ULTIMATE
+    id: 101
+  - enabled: true
+    url: https://anti-ad.net/adguard.txt
+    name: anti-AD (AdGuard)
+    id: 102
+  - enabled: true
+    url: https://gcore.jsdelivr.net/gh/hagezi/dns-blocklists@main/adblock/native.oppo-realme.txt
+    name: HaGeZi OPPO/realme Native Trackers
+    id: 103
+  - enabled: true
+    url: https://gcore.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@main/AWAvenue-Ads-Rule.txt
+    name: AWAvenue Ads Rule
+    id: 104
+whitelist_filters: []
+user_rules:
+  - '@@||api-cn.cdo.heytapmobi.com^'
+  - '@@||api-gl.cdo.heytapmobi.com^'
+  - '@@||apps.coloros.com^'
+  - '@@||api-id.game.heytapmobi.com^'
+  - '@@||api-id.theme.heytapmobi.com^'
+  - '@@||id.push.heytapmobi.com^'
+  - '@@||httpdns.push.heytapmobi.com^'
+  - '@@||httpdns.ocloud.heytapmobi.com^'
+  - '@@||dcintl.push.heytapmobi.com^'
+  - '@@||conn1.coloros.com^'
+  - '@@||conn2.coloros.com^'
+  - '@@||conn3.coloros.com^'
+  - '@@||conn4.coloros.com^'
+  - '@@||conn5.coloros.com^'
+  - '@@||iot-earbuds-cn.heytapmobi.com^'
+  - '@@||virusinfo-cloudscan-cn.heytapmobi.com^'
+  - '@@||gc-gamespace-cn.heytapmobi.com^'
+  - '@@||cloudconf-app-cn.heytapmobi.com^'
+  - '@@||cloudconfig-app-cn.heytapmobi.com^'
+  - '@@||nebula-api-cn.heytapmobi.com^'
+  - '@@||configsvr.msf.3g.qq.com^'
+  - '@@||openmsf.3g.qq.com^'
+  - '@@||game.eve.mdt.qq.com^'
+  - '@@||game.str.mdt.qq.com^'
+  - '@@||measurement.cq.prod.smoba.qq.com^'
+  - '@@||measurement.gz.prod.smoba.qq.com^'
+  - '@@||measurement.sh.prod.smoba.qq.com^'
+  - '@@||measurement.tj.prod.smoba.qq.com^'
+  - '@@||guid.tpns.tencent.com^'
+  - '@@||tpns.sh.tencent.com^'
+  - '@@||tpns.hk.tencent.com^'
+  - '@@||tpns.sgp.tencent.com^'
+  - '@@||msdk.qq.com^'
+  - '@@||qappcenterv6.3g.qq.com^'
+  - '@@||qappcenter.3g.qq.com^'
+  - '@@||gcloudsvcs.com^'
+  - '@@||midas.gtimg.cn^'
+  - '@@||miniapp.gtimg.cn^'
+  - '@@||restlbs.map.qq.com^'
+  - '@@||apikey.map.qq.com^'
+  - '@@||cc.map.qq.com^'
+  - '@@||apd-pcdnwxlogin.teg.tencent-cloud.net^'
+  - '@@||apd-pcdnwxnat.teg.tencent-cloud.net^'
+  - '@@||aedns.weixin.qq.com^'
+  - '@@||dns.weixin.qq.com^'
+  - '@@||dns.weixin.qq.com.cn^'
+  - '@@||szlong.weixin.qq.com^'
+  - '@@||hklong.weixin.qq.com^'
+  - '@@||hkshort.weixin.qq.com^'
+  - '@@||as.weixin.qq.com^'
+  - '@@||wxs.qq.com^'
+  - '@@||push.qq.com^'
+  - '@@||appcfg.v.qq.com^'
+  - '@@||vv.video.qq.com^'
+  - '@@||vpic.video.qq.com^'
+  - '@@||info4.video.qq.com^'
+  - '@@||sdkconfig.video.qq.com^'
+  - '@@||sdksp.video.qq.com^'
+  - '@@||sec.video.qq.com^'
+  - '@@||finderhy.video.qq.com^'
+  - '@@||cfg.imtt.qq.com^'
+  - '@@||tbsone.imtt.qq.com^'
+  - '@@||res.imtt.qq.com^'
+  - '@@||wup.imtt.qq.com^'
+  - '@@||aweme.snssdk.com^'
+  - '@@||aweme-hl.snssdk.com^'
+  - '@@||gecko.snssdk.com^'
+  - '@@||gecko-hl.snssdk.com^'
+  - '@@||gecko-lq.snssdk.com^'
+  - '@@||gecko.zijieapi.com^'
+  - '@@||gecko3-lf.zijieapi.com^'
+  - '@@||gecko5-lf.zijieapi.com^'
+  - '@@||tnc0-alisc1.zijieapi.com^'
+  - '@@||tnc0-aliec2.zijieapi.com^'
+  - '@@||tnc0-bjlgy.zijieapi.com^'
+  - '@@||tnc3-alisc1.bytedance.com^'
+  - '@@||tnc3-aliec2.bytedance.com^'
+  - '@@||tnc3-bjlgy.bytedance.com^'
+  - '@@||is.snssdk.com^'
+  - '@@||isub.snssdk.com^'
+  - '@@||ichannel.snssdk.com^'
+  - '@@||ib.snssdk.com^'
+  - '@@||ic.snssdk.com^'
+  - '@@||i.snssdk.com^'
+  - '@@||open.snssdk.com^'
+  - '@@||dig.bdurl.net^'
+  - '@@||effect.snssdk.com^'
+  - '@@||mssdk.snssdk.com^'
+  - '@@||app.biliapi.net^'
+  - '@@||httpdns.bilivideo.com^'
+  - '@@||skynet.bilivideo.com^'
+  - '@@||broadcast.chat.biliapi.com^'
+  - '@@||s2.hdslb.com^'
+  - '@@||httpdns.n.netease.com^'
+  - '@@||httpdns-sdk.n.netease.com^'
+  - '@@||httpdns.music.163.com^'
+  - '@@||music.httpdns.c.163.com^'
+  - '@@||api.iplay.163.com^'
+  - '@@||push.gifshow.com^'
+  - '@@||dns.jd.com^'
+  - '@@||httpdns.baidu.com^'
+  - '@@||p2pupdate.gamedl.qq.com^'
+  - '@@||p2pupgrade.gamedl.qq.com^'
+  - '@@||ps2.gamedl.qq.com^'
+  - '@@||download.sj.qq.com^'
+  - '@@||ws.sj.qq.com^'
+  - '@@||p.store.qq.com^'
+  - '@@||updatecenter.qq.com^'
+  - '@@||update.pan.baidu.com^'
+  - '@@||gcloud.qq.com^'
+  - '@@||apollo.gcloud.qq.com^'
+  - '@@||game.gcloud.qq.com^'
+  - '@@||tgp.qq.com^'
+  - '@@||gdl.netease.com^'
+  - '@@||update.netease.com^'
+  - '@@||httpdns.nie.netease.com^'
+  - '@@||whoami.nie.netease.com^'
+  - '@@||pdns.dnspod.cn^'
+  - '@@||ice-stunserver.xdrtc.com^'
+  - '@@||ice-stunserver-v6.xdrtc.com^'
+  - '@@||hbiceapi.xdrtc.com^'
+  - '@@||newclient.map.baidu.com^'
+  - '@@||union.gdtimg.com^'   # 4399游戏盒推广游戏安装包下载域名（腾讯广点通分发 CDN，被 ||gdtimg.com^ 误伤）
+  - '||tanx.com^'
+  - '||ads.pinduoduo.com^'
+  - '||stat.3g.qq.com^'
+  - '||ad.m.taobao.com^'
+  - '||log.mmstat.com^'
+  - '||ads.tencent.com^'
+  - '||ad.api.3g.qq.com^'
+  - '||ads.sina.com.cn^'
+  - '||ad.58.com^'
+  - '||ad.m.jd.com^'
+  - '||ad.meituan.com^'
+  - '||ad.dianping.com^'
+  - '||ad.iqiyi.com^'
+dhcp:
+  dhcpv4:
+    gateway_ip: ""
+    range_start: ""
+    range_end: ""
+    subnet_mask: ""
+    options: []
+    icmp_timeout_msec: 1000
+    lease_duration: 86400
+  dhcpv6:
+    range_start: ""
+    lease_duration: 86400
+    ra_slaac_only: false
+    ra_allow_slaac: false
+  interface_name: ""
+  local_domain_name: lan
+  enabled: false
+filtering:
+  blocking_ipv4: ""
+  blocking_ipv6: ""
+  blocked_services:
+    schedule:
+      time_zone: UTC
+    ids: []
+  protection_disabled_until: null
+  safe_search:
+    enabled: false
+    bing: true
+    duckduckgo: true
+    ecosia: true
+    google: true
+    pixabay: true
+    yandex: true
+    youtube: true
+  blocking_mode: default
+  parental_block_host: family-block.dns.adguard.com
+  safebrowsing_block_host: standard-block.dns.adguard.com
+  rewrites: []
+  safe_fs_patterns:
+    - /data/adb/netmod/agh/userfilters/*
+  max_http_size: 256MB
+  safebrowsing_cache_size: 1048576
+  safesearch_cache_size: 1048576
+  parental_cache_size: 1048576
+  cache_time: 30
+  filters_update_interval: 72
+  blocked_response_ttl: 10
+  filtering_enabled: true
+  rewrites_enabled: true
+  parental_enabled: false
+  safebrowsing_enabled: false
+  protection_enabled: true
+clients:
+  runtime_sources:
+    arp: false
+    dhcp: false
+    hosts: false
+    rdns: false
+    whois: false
+  persistent: []
+log:
+  file: ""
+  max_age: 3
+  max_backups: 0
+  max_size: 100
+  compress: false
+  enabled: true
+  local_time: false
+  verbose: false
+os:
+  group: ""
+  user: ""
+  rlimit_nofile: 0
+schema_version: 35

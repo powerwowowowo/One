@@ -1,0 +1,3 @@
+# OneHide 默认尝试卸载的挂载点（对非 su 进程）
+/data/adb/modules
+/debug_ramdisk

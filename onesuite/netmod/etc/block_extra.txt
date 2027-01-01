@@ -1,0 +1,14 @@
+# [NetMod v1.6] 补充拦截：实测漏掉的国内广告与追踪域（2027-01-01）
+||tanx.com^
+||ads.pinduoduo.com^
+||stat.3g.qq.com^
+||ad.m.taobao.com^
+||log.mmstat.com^
+||ads.tencent.com^
+||ad.api.3g.qq.com^
+||ads.sina.com.cn^
+||ad.58.com^
+||ad.m.jd.com^
+||ad.meituan.com^
+||ad.dianping.com^
+||ad.iqiyi.com^

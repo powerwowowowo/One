@@ -1,0 +1,18 @@
+AutoPurge Pro 版权与许可说明
+
+版权所有 © 2026 liancan
+项目地址：https://github.com/yunyu614/AutoPurge-Pro
+
+AutoPurge Pro（包括模块程序、WebUI、脚本、配置结构、规则整理成果及相关文档）由作者 liancan 发布。
+本项目整体以 PolyForm Noncommercial License 1.0.0 授权，完整条款见随附 LICENSE 文件：
+https://polyformproject.org/licenses/noncommercial/1.0.0
+
+- 允许任何非商业用途，包括个人使用、学习研究、非营利组织使用，以及非商业的修改与分发。
+- 分发本项目或其修改版时，必须附带 PolyForm 许可条款或上述 URL，并保留版权及 Required Notice 声明。
+- 商业使用、商业分发或收费分发须事先取得作者书面许可。
+- 不得冒充 AutoPurge Pro 官方版本，不得使用项目名义误导用户或隐瞒修改内容。
+- 第三方组件、工具和依赖（如 Android NDK 构建产物及 libc++_shared.so 等）仍适用其各自许可证。
+- 本模块涉及文件清理等操作，按“原样”提供，不附带任何明示或默示担保。使用前请自行核对清理范围并备份重要数据，因使用或误操作造成的损失由使用者自行承担。
+
+如需商业授权或其他许可，请通过 GitHub Issues 联系作者：
+https://github.com/yunyu614/AutoPurge-Pro/issues

@@ -1,0 +1,17 @@
+# OneSuite 生效中的敏感路径隐藏（仅保留真机存在路径，已剔除临时调试与废弃模块路径）
+/data/adb/onehide
+/data/adb/onehide_boot.log
+/data/adb/omk
+/data/adb/netmod
+/data/adb/onetomb_frozen_snap
+/data/adb/onetomb_tp_map
+/data/adb/onetomb_ram.pid
+/data/adb/ksu_mem_opt.conf
+/data/adb/ksu_mem_opt.log
+/data/adb/ksu_tombstone.conf
+/data/adb/ksu_tombstone.log
+/data/adb/ballast_state
+/data/adb/modules/onesuite
+/data/adb/modules_update/onesuite
+/data/adb/onesuite
+/data/adb/onesuite_clean
